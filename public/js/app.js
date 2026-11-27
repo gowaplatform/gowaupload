@@ -1,4 +1,6 @@
 (() => {
+  const MAX_CSV_RECORDS = 5000;
+  const MAX_CSV_LINES = MAX_CSV_RECORDS + 1;
   const dropzone = document.getElementById("dropzone");
   const fileInput = document.getElementById("fileInput");
   const fileChip = document.getElementById("fileChip");
@@ -75,14 +77,14 @@
     duplicateLog.value = "";
     duplicateLogSection.hidden = true;
     const lines = csvText.value.split(/\r\n|\r|\n/);
-    if (lines.length > 1001) {
-      csvText.value = lines.slice(0, 1001).join("\n");
-      pasteStatus.textContent = "Limite de 1001 linhas atingido; o restante foi removido.";
+    if (lines.length > MAX_CSV_LINES) {
+      csvText.value = lines.slice(0, MAX_CSV_LINES).join("\n");
+      pasteStatus.textContent = `Limite de ${MAX_CSV_LINES} linhas atingido; o restante foi removido.`;
     } else {
       pasteStatus.textContent = "";
     }
     const lineCount = csvText.value.split(/\r\n|\r|\n/).length;
-    csvLineCount.textContent = `${lineCount} / 1001 linhas`;
+    csvLineCount.textContent = `${lineCount} / ${MAX_CSV_LINES} linhas`;
   }
 
   csvText.addEventListener("input", updateCsvLineCount);
@@ -167,13 +169,13 @@
       records.push(adjustCsvLine(line, countryCode, labels));
     });
     const outputLines = [labels ? "name,phone_number,labels" : "name,phone_number", ...records];
-    const wasTruncated = outputLines.length > 1001;
+    const wasTruncated = outputLines.length > MAX_CSV_LINES;
 
-    csvText.value = outputLines.slice(0, 1001).join("\n");
+    csvText.value = outputLines.slice(0, MAX_CSV_LINES).join("\n");
     csvText.dispatchEvent(new Event("input", { bubbles: true }));
     pasteStatus.textContent = wasTruncated
-      ? "CSV ajustado; o conteúdo foi limitado a 1001 linhas."
-      : `CSV ajustado: ${Math.min(records.length, 1000)} registros.`;
+      ? `CSV ajustado; o conteúdo foi limitado a ${MAX_CSV_RECORDS} registros.`
+      : `CSV ajustado: ${Math.min(records.length, MAX_CSV_RECORDS)} registros.`;
     duplicateLog.value = duplicates.join("\n");
     duplicateLogSection.hidden = duplicates.length === 0;
   });

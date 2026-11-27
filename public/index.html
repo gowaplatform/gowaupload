@@ -171,7 +171,7 @@
       >
         <label class="text-input__label" for="csvText">Texto</label>
         <p class="csv-format-hint" id="csvFormatHint">
-          Informe até 1000 telefones; O limite é 1000 linhas.<br>
+          Informe até 5000 telefones. O limite é de 5000 registros (mais o cabeçalho do CSV).<br>
           Formato: cada linha deve conter o número do telefone ou o número seguido de vírgula, ponto e vírgula ou tabulação e o nome do contato. Caracteres como espaços, parênteses e hífen no número são removidos. Exemplo:
           <code>5511987654321</code>
           <code>5531985551234</code>
@@ -228,7 +228,7 @@
         </p>
         </div>
         <div class="text-input__footer">
-          <span class="text-input__count" id="csvLineCount" aria-live="polite">1 / 1000 linhas</span>
+          <span class="text-input__count" id="csvLineCount" aria-live="polite">1 / 5001 linhas</span>
           <div class="text-input__actions">
             <button type="button" class="btn btn--secondary" id="adjustCsvBtn">
               Ajustar CSV
@@ -324,7 +324,7 @@
     </main>
 
     <footer class="footer">
-      <span>GoWA Upload - V2.9 | Uma solução da Plataforma GoWA - https://gowa.com.br</span>
+      <span>GoWA Upload - V3.0 | Uma solução da Plataforma GoWA - https://gowa.com.br</span>
       <span id="footerRetention">WhatsApp +5531987423227</span>
     </footer>
 
